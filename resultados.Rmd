@@ -1,0 +1,32 @@
+---
+title: "resultados.Rmd"
+author: "Claudia Frías Cabello"
+date: "`r Sys.Date()`"
+output:
+  github_document:
+    html_preview: FALSE
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = TRUE)
+```
+
+Resultados experimentales reproducibles.
+
+```{r primeras_obs, echo=FALSE, include=TRUE}
+
+knitr::kable(head(mtcars, 6), align = "c", caption = "Tabla 1. Seis primeras observaciones")
+
+```
+
+```{r dispersion, echo=FALSE, include=TRUE, message=FALSE}
+library(ggplot2)
+
+mtcars |> 
+  ggplot(aes(x = wt, y = mpg))+
+  geom_jitter(width = 0.4)+
+  geom_smooth(method = "lm", se = TRUE, colour = "red")+
+  labs( title = "Gráfico de disersión")
+
+```
+
